@@ -102,9 +102,6 @@ Scope {
                 spacing: 10
                 padding: spacing
                 ExpandedBarSystemMonitorWidget {}
-                StyledText {
-                    text: "Hello \uf4bc"
-                }
             }
         }
     }

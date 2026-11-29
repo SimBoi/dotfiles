@@ -4,5 +4,5 @@ import QtQuick
 Text {
     color: "white"
     font.family: "JetBrainsMono Nerd Font"
-    font.pixelSize: 24
+    font.pixelSize: 20
 }

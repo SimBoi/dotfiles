@@ -3,7 +3,7 @@ import qs.components.basic
 import QtQuick
 import Quickshell.Services.UPower
 
-M3ProgressBar {
+StyledProgressBar {
     showStopPoint: false
     value: UPower.displayDevice.percentage
     valueBarWidth: Screen.width / 9

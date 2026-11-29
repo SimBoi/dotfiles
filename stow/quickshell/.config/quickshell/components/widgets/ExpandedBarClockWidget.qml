@@ -1,18 +1,13 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import Quickshell
+import qs.components.basic
 
-Rectangle {
-    implicitHeight: 50
-    implicitWidth: 300
-    radius: 100
+StyledText {
+    text: Qt.formatDateTime(clock.date, "ddd dd | hh:mm")
 
-    Text {
-        anchors.centerIn: parent
-        text: "test"
-
-        MouseArea {
-            anchors.fill: parent
-            onClicked: barState.pop("components/widgets/PopoutClockWidget.qml")
-        }
+    SystemClock {
+        id: clock
+        precision: SystemClock.Minutes
     }
 }
