@@ -28,7 +28,7 @@ Rectangle {
                         if (hovered)
                             barState.hoverButton("components/widgets/PopoutPowerWidget.qml", button);
                         else
-                            barState.unhoverButton("components/widgets/PopoutPowerWidget.qml", button);
+                            barState.unhoverButton(button);
                     }
                 }
             }

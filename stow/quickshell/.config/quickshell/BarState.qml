@@ -186,9 +186,8 @@ Item {
         dynamicPopoutPanel.x = newX + (button.width - dynamicPopoutPanel.width) / 2;
     }
 
-    function unhoverButton(popout, button) {
-        var buttonX = button.mapToGlobal(0, 0).x;
-        if (dynamicPopoutLoader.source != popout || hoveredButton != button)
+    function unhoverButton(button) {
+        if (hoveredButton != button)
             return;
         hoveredButton = undefined;
         updateState();
