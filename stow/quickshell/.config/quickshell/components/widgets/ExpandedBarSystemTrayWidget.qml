@@ -18,6 +18,7 @@ Rectangle {
             model: SystemTray.items
 
             Image {
+                id: button
                 required property SystemTrayItem modelData
                 height: 24
                 width: 24
@@ -25,9 +26,9 @@ Rectangle {
                 HoverHandler {
                     onHoveredChanged: {
                         if (hovered)
-                            barState.hoverButton("components/widgets/PopoutPowerWidget.qml", root);
+                            barState.hoverButton("components/widgets/PopoutPowerWidget.qml", button);
                         else
-                            barState.unhoverButton();
+                            barState.unhoverButton("components/widgets/PopoutPowerWidget.qml", button);
                     }
                 }
             }

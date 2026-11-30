@@ -44,24 +44,25 @@ Rectangle {
         }
     }
 
-    Process {
-        id: gpuProcess
-        command: ["nvidia-smi", "--query-gpu=utilization.gpu", "--format=csv,noheader,nounits"]
-        stdout: StdioCollector {
-            onStreamFinished: {
-                root.gpuUsage = Number(text.trim());
-            }
-        }
-    }
+    // Process {
+    //     id: gpuProcess
+    //     command: ["nvidia-smi", "--query-gpu=utilization.gpu", "--format=csv,noheader,nounits"]
+    //     stdout: StdioCollector {
+    //         onStreamFinished: {
+    //             root.gpuUsage = Number(text.trim());
+    //         }
+    //     }
+    // }
 
     Timer {
         interval: 1000
         repeat: true
-        running: true
+        triggeredOnStart: true
+        running: visible
         onTriggered: {
             cpuProcess.running = true;
             ramProcess.running = true;
-            gpuProcess.running = true;
+            // gpuProcess.running = true;
         }
     }
 

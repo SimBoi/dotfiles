@@ -13,7 +13,7 @@ Item {
         Popped
     }
     property var state: BarState.Compact
-    property bool buttonHovering: false
+    property var hoveredButton: undefined
     property bool popping: false
 
     HoverHandler {
@@ -96,7 +96,7 @@ Item {
         case BarState.Expanded:
             if (!barHoverArea.hovered)
                 state = BarState.CompactTimer;
-            else if (buttonHovering)
+            else if (hoveredButton != undefined)
                 state = BarState.Hovered;
             else if (popping)
                 state = BarState.Popped;
@@ -112,7 +112,7 @@ Item {
                 return;
             break;
         case BarState.Hovered:
-            if (!buttonHovering && !popoutHoverArea.hovered)
+            if (hoveredButton == undefined && !popoutHoverArea.hovered)
                 state = BarState.AttachTimer;
             else if (popping)
                 state = BarState.Popped;
@@ -120,7 +120,7 @@ Item {
                 return;
             break;
         case BarState.AttachTimer:
-            if (buttonHovering || popoutHoverArea.hovered)
+            if (hoveredButton != undefined || popoutHoverArea.hovered)
                 state = BarState.Hovered;
             else if (attachTimer.triggering)
                 state = BarState.Expanded;
@@ -177,17 +177,20 @@ Item {
     }
 
     function hoverButton(popout, button) {
-        buttonHovering = true;
+        hoveredButton = button;
         updateState();
         if (state != BarState.Hovered)
             return;
         dynamicPopoutLoader.source = popout;
-        var newX = button.parent.mapToItem(dynamicPopoutPanel.parent, button.x, 0).x;
+        var newX = button.mapToItem(dynamicPopoutPanel.parent, 0, 0).x;
         dynamicPopoutPanel.x = newX + (button.width - dynamicPopoutPanel.width) / 2;
     }
 
-    function unhoverButton() {
-        buttonHovering = false;
+    function unhoverButton(popout, button) {
+        var buttonX = button.mapToGlobal(0, 0).x;
+        if (dynamicPopoutLoader.source != popout || hoveredButton != button)
+            return;
+        hoveredButton = undefined;
         updateState();
     }
 

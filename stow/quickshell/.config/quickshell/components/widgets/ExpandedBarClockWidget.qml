@@ -8,6 +8,7 @@ StyledText {
 
     SystemClock {
         id: clock
+        enabled: visible
         precision: SystemClock.Minutes
     }
 }
