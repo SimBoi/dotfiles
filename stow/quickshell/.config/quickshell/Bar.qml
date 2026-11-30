@@ -87,7 +87,7 @@ Scope {
                 layoutDirection: Qt.LeftToRight
                 spacing: 10
                 padding: 10
-                ExpandedBarPowerWidget {}
+                ExpandedBarSystemTrayWidget {}
             }
             Row {
                 anchors.centerIn: parent
