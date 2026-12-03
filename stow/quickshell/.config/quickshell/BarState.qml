@@ -173,7 +173,7 @@ Item {
         if (state != BarState.Popped)
             return;
         dynamicPopoutLoader.source = popout;
-        dynamicPopoutPanel.x = (dynamicBar.width - dynamicPopoutPanel.width) / 2;
+        dynamicPopoutPanel.centerX = dynamicBar.x + dynamicBar.width / 2;
     }
 
     function hoverButton(popout, button) {
@@ -182,8 +182,7 @@ Item {
         if (state != BarState.Hovered)
             return;
         dynamicPopoutLoader.source = popout;
-        var newX = button.mapToItem(dynamicPopoutPanel.parent, 0, 0).x;
-        dynamicPopoutPanel.x = newX + (button.width - dynamicPopoutPanel.width) / 2;
+        dynamicPopoutPanel.centerX = button.mapToItem(dynamicPopoutPanel.parent, 0, 0).x + button.width / 2;
     }
 
     function unhoverButton(button) {

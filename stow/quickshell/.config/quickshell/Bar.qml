@@ -30,11 +30,12 @@ Scope {
 
         Rectangle {
             id: dynamicPopoutPanel
+            property real centerX: dynamicBar.x + dynamicBar.width / 2
             color: "black"
             anchors.bottom: dynamicBar.bottom
             height: dynamicPopoutLoader.height + 200
             width: dynamicPopoutLoader.width + 200
-            x: dynamicBar.x + (dynamicBar.width - width) / 2
+            x: centerX - width / 2
 
             Loader {
                 id: dynamicPopoutLoader

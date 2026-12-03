@@ -26,7 +26,7 @@ Rectangle {
                 HoverHandler {
                     onHoveredChanged: {
                         if (hovered)
-                            barState.hoverButton("components/widgets/PopoutPowerWidget.qml", button);
+                            barState.hoverButton("components/widgets/PopoutTrayMenuWidget.qml", button);
                         else
                             barState.unhoverButton(button);
                     }
