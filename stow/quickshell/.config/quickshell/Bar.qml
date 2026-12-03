@@ -33,8 +33,8 @@ Scope {
             property real centerX: dynamicBar.x + dynamicBar.width / 2
             color: "black"
             anchors.bottom: dynamicBar.bottom
-            height: dynamicPopoutLoader.height + 200
-            width: dynamicPopoutLoader.width + 200
+            height: dynamicPopoutLoader.height + 16
+            width: dynamicPopoutLoader.width + 16
             x: centerX - width / 2
 
             Loader {
@@ -46,7 +46,7 @@ Scope {
         Rectangle {
             id: dynamicBar
             property int compactHeight: 12
-            property int expandedHeight: 50
+            property int expandedHeight: 56
 
             color: "black"
             implicitWidth: parent.width
@@ -86,20 +86,20 @@ Scope {
             Row {
                 anchors.left: parent.left
                 layoutDirection: Qt.LeftToRight
-                spacing: 10
-                padding: 10
+                spacing: 8
+                padding: spacing
             }
             Row {
                 anchors.centerIn: parent
                 layoutDirection: Qt.LeftToRight
-                spacing: 10
+                spacing: 8
                 padding: spacing
                 ExpandedBarClockWidget {}
             }
             Row {
                 anchors.right: parent.right
                 layoutDirection: Qt.RightToLeft
-                spacing: 10
+                spacing: 8
                 padding: spacing
                 ExpandedBarSystemMonitorWidget {}
                 ExpandedBarSystemTrayWidget {}

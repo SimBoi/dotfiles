@@ -176,12 +176,12 @@ Item {
         dynamicPopoutPanel.centerX = dynamicBar.x + dynamicBar.width / 2;
     }
 
-    function hoverButton(popout, button) {
+    function hoverButton(button, popout, properties = {}) {
         hoveredButton = button;
         updateState();
         if (state != BarState.Hovered)
             return;
-        dynamicPopoutLoader.source = popout;
+        dynamicPopoutLoader.setSource(popout, properties);
         dynamicPopoutPanel.centerX = button.mapToItem(dynamicPopoutPanel.parent, 0, 0).x + button.width / 2;
     }
 

@@ -6,8 +6,8 @@ import qs.components.basic
 
 Rectangle {
     id: root
-    implicitHeight: 30
-    implicitWidth: styledText.width + 20
+    implicitHeight: 40
+    implicitWidth: styledText.width + 28
     radius: 100
     color: "grey"
     property real cpuUsage
@@ -44,15 +44,15 @@ Rectangle {
         }
     }
 
-    // Process {
-    //     id: gpuProcess
-    //     command: ["nvidia-smi", "--query-gpu=utilization.gpu", "--format=csv,noheader,nounits"]
-    //     stdout: StdioCollector {
-    //         onStreamFinished: {
-    //             root.gpuUsage = Number(text.trim());
-    //         }
-    //     }
-    // }
+    Process {
+        id: gpuProcess
+        command: ["nvidia-smi", "--query-gpu=utilization.gpu", "--format=csv,noheader,nounits"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                root.gpuUsage = Number(text.trim());
+            }
+        }
+    }
 
     Timer {
         interval: 1000
