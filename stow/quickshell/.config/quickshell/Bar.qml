@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import QtQuick.Shapes
 import Quickshell
 import qs.components.widgets
 import qs.components.basic
@@ -28,14 +29,65 @@ Scope {
             id: barState
         }
 
-        Rectangle {
+        Shape {
             id: dynamicPopoutPanel
             property real centerX: dynamicBar.x + dynamicBar.width / 2
-            color: "black"
+            property real radius: 20
             anchors.bottom: dynamicBar.bottom
-            height: dynamicPopoutLoader.height + 16
-            width: dynamicPopoutLoader.width + 16
+            height: dynamicPopoutLoader.height + 24
+            width: dynamicPopoutLoader.width + 24
             x: centerX - width / 2
+
+            ShapePath {
+                fillColor: "black"
+                strokeColor: "transparent"
+
+                startX: -dynamicPopoutPanel.radius
+                startY: 0
+
+                PathLine {
+                    x: dynamicPopoutPanel.width + dynamicPopoutPanel.radius
+                    y: 0
+                }
+                PathArc {
+                    x: dynamicPopoutPanel.width
+                    y: Math.min(dynamicPopoutPanel.radius, dynamicPopoutPanel.height / 2)
+                    radiusX: dynamicPopoutPanel.radius
+                    radiusY: dynamicPopoutPanel.radius
+                    direction: PathArc.Counterclockwise
+                }
+                PathLine {
+                    x: dynamicPopoutPanel.width
+                    y: dynamicPopoutPanel.height - Math.min(dynamicPopoutPanel.radius, dynamicPopoutPanel.height / 2)
+                }
+                PathArc {
+                    x: dynamicPopoutPanel.width - dynamicPopoutPanel.radius
+                    y: dynamicPopoutPanel.height
+                    radiusX: dynamicPopoutPanel.radius
+                    radiusY: dynamicPopoutPanel.radius
+                }
+                PathLine {
+                    x: dynamicPopoutPanel.radius
+                    y: dynamicPopoutPanel.height
+                }
+                PathArc {
+                    x: 0
+                    y: dynamicPopoutPanel.height - Math.min(dynamicPopoutPanel.radius, dynamicPopoutPanel.height / 2)
+                    radiusX: dynamicPopoutPanel.radius
+                    radiusY: dynamicPopoutPanel.radius
+                }
+                PathLine {
+                    x: 0
+                    y: Math.min(dynamicPopoutPanel.radius, dynamicPopoutPanel.height / 2)
+                }
+                PathArc {
+                    x: -dynamicPopoutPanel.radius
+                    y: 0
+                    radiusX: dynamicPopoutPanel.radius
+                    radiusY: dynamicPopoutPanel.radius
+                    direction: PathArc.Counterclockwise
+                }
+            }
 
             Loader {
                 id: dynamicPopoutLoader
