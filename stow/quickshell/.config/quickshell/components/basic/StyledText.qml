@@ -1,11 +1,10 @@
 pragma ComponentBehavior: Bound
 import QtQuick
-import qs
 
 Text {
     color: "white"
     font.family: "JetBrainsMono Nerd Font"
-    font.pixelSize: 16
+    font.pixelSize: 14
     font.weight: 500
     elide: Text.ElideRight
 }

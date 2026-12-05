@@ -4,12 +4,10 @@ import Quickshell
 import Quickshell.Io
 import qs.components.basic
 
-Rectangle {
+StyledCard {
     id: root
     implicitHeight: 40
     implicitWidth: styledText.width + 28
-    radius: 100
-    color: "grey"
     property real cpuUsage
     property real ramUsage
     property real gpuUsage
@@ -62,7 +60,7 @@ Rectangle {
         onTriggered: {
             cpuProcess.running = true;
             ramProcess.running = true;
-            // gpuProcess.running = true;
+            gpuProcess.running = true;
         }
     }
 
@@ -70,5 +68,7 @@ Rectangle {
         id: styledText
         anchors.centerIn: parent
         text: `\uf4bc ${root.cpuUsage}% \uefc5 ${root.ramUsage}% \udb82\ude07 ${root.gpuUsage}%`
+        font.pixelSize: 18
+        font.weight: 600
     }
 }

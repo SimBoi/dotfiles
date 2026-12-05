@@ -4,12 +4,10 @@ import qs.components.basic
 import Quickshell.Services.SystemTray
 import qs
 
-Rectangle {
+StyledCard {
     id: root
     implicitHeight: 40
     implicitWidth: row.width + 20
-    radius: 100
-    color: "grey"
 
     Row {
         id: row

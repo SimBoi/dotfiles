@@ -30,7 +30,7 @@ StackView {
         Loader {
             active: showBackButton
 
-            sourceComponent: StyledButton {
+            sourceComponent: StyledTextButton {
                 leadingText: "\uf177 back"
                 onClicked: root.pop()
             }
@@ -60,7 +60,7 @@ StackView {
 
                 Component {
                     id: buttonComponent
-                    StyledButton {
+                    StyledTextButton {
                         leadingText: modelData.text
                         trailingText: modelData.hasChildren ? "\uf178" : ""
                         onClicked: {
@@ -77,7 +77,7 @@ StackView {
 
                 Component {
                     id: checkBoxComponent
-                    StyledButton {
+                    StyledTextButton {
                         leadingText: {
                             switch (modelData.checkState) {
                             case 0:
@@ -94,7 +94,7 @@ StackView {
 
                 Component {
                     id: radioButtonComponent
-                    StyledButton {
+                    StyledTextButton {
                         leadingText: {
                             switch (modelData.checkState) {
                             case 0:

@@ -1,42 +1,51 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import qs.components.basic
-import qs
+import Quickshell.Services.Pipewire
 
-Rectangle {
+StyledCard {
     id: root
     implicitHeight: 40
     implicitWidth: row.width + 20
-    radius: 100
-    color: "grey"
 
     Row {
         id: row
         anchors.centerIn: parent
         spacing: 4
 
-        Repeater {
-            model: SystemTray.items
+        Item {
+            id: audioButton
+            height: 22
+            width: 22
 
-            Image {
-                id: button
-                required property SystemTrayItem modelData
-                height: 22
-                width: 22
-                sourceSize.width: width
-                sourceSize.height: height
-                source: modelData.icon
+            PwObjectTracker {
+                objects: [Pipewire.defaultAudioSink]
+            }
 
-                HoverHandler {
-                    enabled: modelData.hasMenu
-                    onHoveredChanged: {
-                        if (hovered)
-                            barState.hoverButton(button, "components/widgets/PopoutTrayMenuWidget.qml", {
-                                qsMenuHandle: button.modelData.menu
-                            });
-                        else
-                            barState.unhoverButton(button);
-                    }
+            StyledText {
+                anchors.centerIn: parent
+                text: {
+                    if (Pipewire.defaultAudioSink?.audio?.muted)
+                        "\ueee8";
+                    else if (Pipewire.defaultAudioSink?.audio?.volume > 0.75)
+                        "\uf028";
+                    else if (Pipewire.defaultAudioSink?.audio?.volume > 0.50)
+                        "\uefcf";
+                    else if (Pipewire.defaultAudioSink?.audio?.volume > 0.25)
+                        "\uf027";
+                    else
+                        "\uf026";
+                }
+                font.pixelSize: 18
+                font.weight: 600
+            }
+
+            HoverHandler {
+                onHoveredChanged: {
+                    if (hovered)
+                        barState.hoverButton(audioButton, "components/widgets/PopoutAudioWidget.qml");
+                    else
+                        barState.unhoverButton(audioButton);
                 }
             }
         }

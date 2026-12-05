@@ -154,6 +154,7 @@ Scope {
                 spacing: 8
                 padding: spacing
                 ExpandedBarSystemMonitorWidget {}
+                ExpandedBarQuickSettingsWidget {}
                 ExpandedBarSystemTrayWidget {}
             }
         }
