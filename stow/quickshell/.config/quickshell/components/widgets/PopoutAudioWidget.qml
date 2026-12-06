@@ -17,7 +17,7 @@ StackView {
 
     component DefaultNodeCard: StyledButton {
         required property PwNode node
-        implicitHeight: childrenRect.height + 12
+        implicitHeight: childrenRect.height + 24
         onClicked: root.push(changeNodeMenuComponent, {
             currentNode: node
         })
@@ -108,8 +108,8 @@ StackView {
                 Loader {
                     required property PwNode modelData
 
-                    sourceComponent: StyledCard {
-                        implicitHeight: childrenRect.height + 12
+                    sourceComponent: StyledButton {
+                        implicitHeight: childrenRect.height + 24
 
                         StyledText {
                             id: streamName
@@ -125,13 +125,13 @@ StackView {
                             anchors.top: streamName.bottom
                             anchors.left: parent.left
                             anchors.margins: 12
-                            implicitWidth: 268 - defaultNodeVolume.width
+                            implicitWidth: 268 - streamVolume.width
                             value: modelData.audio.volume
                             onMoved: modelData.audio.volume = streamVolumeSlider.value
                         }
 
                         StyledText {
-                            id: defaultNodeVolume
+                            id: streamVolume
                             anchors.right: parent.right
                             anchors.verticalCenter: streamVolumeSlider.verticalCenter
                             anchors.margins: 12
@@ -153,6 +153,8 @@ StackView {
         DefaultNodeCard {
             node: Pipewire.defaultAudioSource
         }
+
+        StyledSeparator {}
 
         StyledTextButton {
             leadingText: "\udb86\udc6b Volume Mixer"
