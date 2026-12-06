@@ -60,33 +60,83 @@ StackView {
 
     Component {
         id: changeNodeMenuComponent
-        ChangeNodeMenu {}
+
+        Column {
+            required property PwNode currentNode
+            spacing: 8
+
+            StyledTextButton {
+                leadingText: "\uf177 back"
+                onClicked: root.pop()
+            }
+
+            Repeater {
+                model: Pipewire.nodes.values.filter(item => currentNode.isSink == item.isSink && !item.isStream && (item.isSink || item.audio))
+
+                Loader {
+                    required property PwNode modelData
+
+                    sourceComponent: StyledTextButton {
+                        leadingText: (modelData == currentNode ? "\udb81\udc3e " : "\udb81\udc3d ") + modelData.description
+                        onClicked: {
+                            if (currentNode.isSink)
+                                Pipewire.preferredDefaultAudioSink = modelData;
+                            else
+                                Pipewire.preferredDefaultAudioSource = modelData;
+                            root.pop();
+                        }
+                    }
+                }
+            }
+        }
     }
 
-    component ChangeNodeMenu: Column {
-        id: changeNodeMenu
-        required property PwNode currentNode
-        spacing: 8
+    Component {
+        id: volumeMixerMenu
 
-        StyledTextButton {
-            leadingText: "\uf177 back"
-            onClicked: root.pop()
-        }
+        Column {
+            spacing: 8
 
-        Repeater {
-            model: Pipewire.nodes.values.filter(item => !item.isStream && ((currentNode.isSink && item.isSink) || (!currentNode.isSink && !item.isSink && item.audio)))
+            StyledTextButton {
+                leadingText: "\uf177 back"
+                onClicked: root.pop()
+            }
 
-            Loader {
-                required property PwNode modelData
+            Repeater {
+                model: Pipewire.nodes.values.filter(item => item.isStream && item.audio)
 
-                sourceComponent: StyledTextButton {
-                    leadingText: (modelData == currentNode ? "\udb81\udc3e " : "\udb81\udc3d ") + modelData.description
-                    onClicked: {
-                        if (currentNode.isSink)
-                            Pipewire.preferredDefaultAudioSink = modelData;
-                        else
-                            Pipewire.preferredDefaultAudioSource = modelData;
-                        root.pop();
+                Loader {
+                    required property PwNode modelData
+
+                    sourceComponent: StyledCard {
+                        implicitHeight: childrenRect.height + 12
+
+                        StyledText {
+                            id: streamName
+                            anchors.top: parent.top
+                            anchors.left: parent.left
+                            anchors.right: parent.right
+                            anchors.margins: 12
+                            text: modelData.name
+                        }
+
+                        StyledSlider {
+                            id: streamVolumeSlider
+                            anchors.top: streamName.bottom
+                            anchors.left: parent.left
+                            anchors.margins: 12
+                            implicitWidth: 268 - defaultNodeVolume.width
+                            value: modelData.audio.volume
+                            onMoved: modelData.audio.volume = streamVolumeSlider.value
+                        }
+
+                        StyledText {
+                            id: defaultNodeVolume
+                            anchors.right: parent.right
+                            anchors.verticalCenter: streamVolumeSlider.verticalCenter
+                            anchors.margins: 12
+                            text: Math.round(modelData.audio.volume * 100) + "%"
+                        }
                     }
                 }
             }
@@ -102,6 +152,12 @@ StackView {
 
         DefaultNodeCard {
             node: Pipewire.defaultAudioSource
+        }
+
+        StyledTextButton {
+            leadingText: "\udb86\udc6b Volume Mixer"
+            trailingText: "\uf178"
+            onClicked: root.push(volumeMixerMenu)
         }
     }
 }
