@@ -3,11 +3,12 @@ import QtQuick
 
 StyledButton {
     id: root
-    required property string leadingText
-    property string trailingText: ""
     property bool centered
+    property alias leadingText: leadingText
+    property alias trailingText: trailingText
 
     StyledText {
+        id: leadingText
         anchors.fill: parent
         anchors.leftMargin: 11
         anchors.rightMargin: 11
@@ -17,6 +18,7 @@ StyledButton {
     }
 
     StyledText {
+        id: trailingText
         anchors.verticalCenter: parent.verticalCenter
         anchors.right: parent.right
         anchors.rightMargin: 11

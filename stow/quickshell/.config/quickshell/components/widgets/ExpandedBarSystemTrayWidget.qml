@@ -12,6 +12,7 @@ StyledCard {
     Row {
         id: row
         anchors.centerIn: parent
+        layoutDirection: Qt.RightToLeft
         spacing: 4
 
         Repeater {

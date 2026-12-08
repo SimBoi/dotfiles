@@ -6,7 +6,7 @@ import qs.components.basic
 Row {
     StyledText {
         anchors.verticalCenter: parent.verticalCenter
-        text: Qt.formatDateTime(clock.date, "hh:mm  \udb80\udced ddd dd")
+        text: Qt.formatDateTime(clock.date, "\udb80\udced ddd dd  \uf017 hh:mm")
         font.pixelSize: 18
         font.weight: 600
 

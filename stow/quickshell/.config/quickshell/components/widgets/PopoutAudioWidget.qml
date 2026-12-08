@@ -7,7 +7,6 @@ import Quickshell.Services.Pipewire
 
 StackView {
     id: root
-    anchors.centerIn: parent
     implicitHeight: currentItem.implicitHeight
     implicitWidth: currentItem.implicitWidth
 
@@ -66,7 +65,7 @@ StackView {
             spacing: 8
 
             StyledTextButton {
-                leadingText: "\uf177 back"
+                leadingText.text: "\uf177 back"
                 onClicked: root.pop()
             }
 
@@ -77,7 +76,7 @@ StackView {
                     required property PwNode modelData
 
                     sourceComponent: StyledTextButton {
-                        leadingText: (modelData == currentNode ? "\udb81\udc3e " : "\udb81\udc3d ") + modelData.description
+                        leadingText.text: (modelData == currentNode ? "\udb81\udc3e " : "\udb81\udc3d ") + modelData.description
                         onClicked: {
                             if (currentNode.isSink)
                                 Pipewire.preferredDefaultAudioSink = modelData;
@@ -98,7 +97,7 @@ StackView {
             spacing: 8
 
             StyledTextButton {
-                leadingText: "\uf177 back"
+                leadingText.text: "\uf177 back"
                 onClicked: root.pop()
             }
 
@@ -157,9 +156,10 @@ StackView {
         StyledSeparator {}
 
         StyledTextButton {
-            leadingText: "\udb86\udc6b Volume Mixer"
-            trailingText: "\uf178"
+            leadingText.text: "\udb86\udc6b Volume Mixer"
+            trailingText.text: "\uf178"
             onClicked: root.push(volumeMixerMenu)
         }
     }
 }
+

@@ -7,7 +7,6 @@ import Quickshell
 StackView {
     id: root
     required property QsMenuHandle qsMenuHandle
-    anchors.centerIn: parent
     implicitHeight: currentItem.implicitHeight
     implicitWidth: currentItem.implicitWidth
 
@@ -31,7 +30,7 @@ StackView {
             active: showBackButton
 
             sourceComponent: StyledTextButton {
-                leadingText: "\uf177 back"
+                leadingText.text: "\uf177 back"
                 onClicked: root.pop()
             }
         }
@@ -61,8 +60,8 @@ StackView {
                 Component {
                     id: buttonComponent
                     StyledTextButton {
-                        leadingText: modelData.text
-                        trailingText: modelData.hasChildren ? "\uf178" : ""
+                        leadingText.text: modelData.text
+                        trailingText.text: modelData.hasChildren ? "\uf178" : ""
                         onClicked: {
                             if (modelData.hasChildren)
                                 root.push(trayMenuComponent, {
@@ -78,7 +77,7 @@ StackView {
                 Component {
                     id: checkBoxComponent
                     StyledTextButton {
-                        leadingText: {
+                        leadingText.text: {
                             switch (modelData.checkState) {
                             case 0:
                                 return "\udb80\udd2e" + modelData.text;
@@ -95,7 +94,7 @@ StackView {
                 Component {
                     id: radioButtonComponent
                     StyledTextButton {
-                        leadingText: {
+                        leadingText.text: {
                             switch (modelData.checkState) {
                             case 0:
                                 return "\udb81\udc3d" + modelData.text;

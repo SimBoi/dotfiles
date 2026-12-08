@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.components.basic
 import Quickshell.Services.Pipewire
+import Quickshell.Services.UPower
 
 StyledCard {
     id: root
@@ -11,6 +12,7 @@ StyledCard {
     Row {
         id: row
         anchors.centerIn: parent
+        layoutDirection: Qt.RightToLeft
         spacing: 4
 
         Item {
@@ -46,6 +48,37 @@ StyledCard {
                         barState.hoverButton(audioButton, "components/widgets/PopoutAudioWidget.qml");
                     else
                         barState.unhoverButton(audioButton);
+                }
+            }
+        }
+
+        Item {
+            id: powerButton
+            height: 22
+            width: 22
+
+            StyledText {
+                anchors.centerIn: parent
+                text: {
+                    if (PowerProfiles.profile == PowerProfile.PowerSaver)
+                        "\udb80\udf2a";
+                    else if (PowerProfiles.profile == PowerProfile.Balanced)
+                        "\udb81\uddd1";
+                    else if (PowerProfiles.profile == PowerProfile.Performance)
+                        "\udb81\udcc5";
+                    else
+                        "\udb80\udc83";
+                }
+                font.pixelSize: 18
+                font.weight: 600
+            }
+
+            HoverHandler {
+                onHoveredChanged: {
+                    if (hovered)
+                        barState.hoverButton(powerButton, "components/widgets/PopoutPowerWidget.qml");
+                    else
+                        barState.unhoverButton(powerButton);
                 }
             }
         }
