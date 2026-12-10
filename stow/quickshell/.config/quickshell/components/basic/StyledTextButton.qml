@@ -14,7 +14,6 @@ StyledButton {
         anchors.rightMargin: 11
         verticalAlignment: Text.AlignVCenter
         horizontalAlignment: root.centered ? Text.AlignHCenter : Text.AlignLeft
-        text: root.leadingText
     }
 
     StyledText {
@@ -22,6 +21,5 @@ StyledButton {
         anchors.verticalCenter: parent.verticalCenter
         anchors.right: parent.right
         anchors.rightMargin: 11
-        text: root.trailingText
     }
 }

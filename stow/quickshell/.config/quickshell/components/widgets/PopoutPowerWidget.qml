@@ -71,28 +71,28 @@ Column {
     StyledText {
         text: {
             var percentage = Math.floor(UPower.displayDevice.percentage * 100);
-            if (UPower.displayDevice.percentage == 100)
-                "\udb80\udc79 " + Math.floor(UPower.displayDevice.percentage * 100) + "%";
-            if (UPower.displayDevice.percentage > 90)
-                "\udb80\udc82 " + Math.floor(UPower.displayDevice.percentage * 100) + "%";
-            else if (UPower.displayDevice.percentage > 80)
-                "\udb80\udc81 " + Math.floor(UPower.displayDevice.percentage * 100) + "%";
-            else if (UPower.displayDevice.percentage > 70)
-                "\udb80\udc80 " + Math.floor(UPower.displayDevice.percentage * 100) + "%";
-            else if (UPower.displayDevice.percentage > 60)
-                "\udb80\udc7f " + Math.floor(UPower.displayDevice.percentage * 100) + "%";
-            else if (UPower.displayDevice.percentage > 50)
-                "\udb80\udc7e " + Math.floor(UPower.displayDevice.percentage * 100) + "%";
-            else if (UPower.displayDevice.percentage > 40)
-                "\udb80\udc7d " + Math.floor(UPower.displayDevice.percentage * 100) + "%";
-            else if (UPower.displayDevice.percentage > 30)
-                "\udb80\udc7c " + Math.floor(UPower.displayDevice.percentage * 100) + "%";
-            else if (UPower.displayDevice.percentage > 20)
-                "\udb80\udc7b " + Math.floor(UPower.displayDevice.percentage * 100) + "%";
-            else if (UPower.displayDevice.percentage > 10)
-                "\udb80\udc7a " + Math.floor(UPower.displayDevice.percentage * 100) + "%";
+            if (percentage == 100)
+                "\udb80\udc79 " + percentage + "%";
+            else if (percentage > 90)
+                "\udb80\udc82 " + percentage + "%";
+            else if (percentage > 80)
+                "\udb80\udc81 " + percentage + "%";
+            else if (percentage > 70)
+                "\udb80\udc80 " + percentage + "%";
+            else if (percentage > 60)
+                "\udb80\udc7f " + percentage + "%";
+            else if (percentage > 50)
+                "\udb80\udc7e " + percentage + "%";
+            else if (percentage > 40)
+                "\udb80\udc7d " + percentage + "%";
+            else if (percentage > 30)
+                "\udb80\udc7c " + percentage + "%";
+            else if (percentage > 20)
+                "\udb80\udc7b " + percentage + "%";
+            else if (percentage > 10)
+                "\udb80\udc7a " + percentage + "%";
             else
-                "\udb80\udc8e " + Math.floor(UPower.displayDevice.percentage * 100) + "%";
+                "\udb80\udc8e " + percentage + "%";
         }
     }
 
