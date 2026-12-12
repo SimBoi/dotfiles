@@ -135,8 +135,6 @@ Item {
             break;
         }
 
-        console.log(state);
-
         // apply state
         switch (state) {
         case BarState.Compact:
