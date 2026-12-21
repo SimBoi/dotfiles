@@ -10,8 +10,8 @@ StyledButton {
     StyledText {
         id: leadingText
         anchors.fill: parent
-        anchors.leftMargin: 11
-        anchors.rightMargin: 11
+        anchors.leftMargin: root.centered ? 0 : 11
+        anchors.rightMargin: root.centered ? 0 : 11
         verticalAlignment: Text.AlignVCenter
         horizontalAlignment: root.centered ? Text.AlignHCenter : Text.AlignLeft
     }

@@ -3,7 +3,7 @@ import QtQuick
 import qs.components.basic
 import Quickshell.Services.Pipewire
 import Quickshell.Services.UPower
-import Quickshell.Networking
+import Quickshell.Bluetooth
 
 StyledCard {
     id: root
@@ -80,6 +80,35 @@ StyledCard {
                         barState.hoverButton(powerButton, "components/widgets/PopoutPowerWidget.qml");
                     else
                         barState.unhoverButton(powerButton);
+                }
+            }
+        }
+
+        Item {
+            id: btButton
+            height: 22
+            width: 22
+
+            StyledText {
+                anchors.centerIn: parent
+                text:  {
+                    if (Bluetooth.devices.values.length > 0)
+                        "\udb80\udcb1"
+                    else if (Bluetooth.defaultAdapter.enabled)
+                        "\udb80\udcaf"
+                    else
+                        "\udb80\udcb2"
+                }
+                font.pixelSize: 18
+                font.weight: 600
+            }
+
+            HoverHandler {
+                onHoveredChanged: {
+                    if (hovered)
+                        barState.hoverButton(btButton, "components/widgets/PopoutBtWidget.qml");
+                    else
+                        barState.unhoverButton(btButton);
                 }
             }
         }

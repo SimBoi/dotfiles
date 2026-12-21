@@ -17,7 +17,7 @@ StackView {
     component DefaultNodeCard: StyledButton {
         required property PwNode node
         implicitHeight: childrenRect.height + 24
-        onClicked: root.push(changeNodeMenuComponent, {
+        onTapped: root.push(changeNodeMenuComponent, {
             currentNode: node
         })
 
@@ -66,7 +66,7 @@ StackView {
 
             StyledTextButton {
                 leadingText.text: "\uf177 back"
-                onClicked: root.pop()
+                onTapped: root.pop()
             }
 
             Repeater {
@@ -77,7 +77,7 @@ StackView {
 
                     sourceComponent: StyledTextButton {
                         leadingText.text: (modelData == currentNode ? "\udb81\udc3e " : "\udb81\udc3d ") + modelData.description
-                        onClicked: {
+                        onTapped: {
                             if (currentNode.isSink)
                                 Pipewire.preferredDefaultAudioSink = modelData;
                             else
@@ -98,7 +98,7 @@ StackView {
 
             StyledTextButton {
                 leadingText.text: "\uf177 back"
-                onClicked: root.pop()
+                onTapped: root.pop()
             }
 
             Repeater {
@@ -158,7 +158,7 @@ StackView {
         StyledTextButton {
             leadingText.text: "\udb86\udc6b Volume Mixer"
             trailingText.text: "\uf178"
-            onClicked: root.push(volumeMixerMenu)
+            onTapped: root.push(volumeMixerMenu)
         }
     }
 }

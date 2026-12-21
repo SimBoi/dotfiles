@@ -31,7 +31,7 @@ StackView {
 
             sourceComponent: StyledTextButton {
                 leadingText.text: "\uf177 back"
-                onClicked: root.pop()
+                onTapped: root.pop()
             }
         }
 
@@ -62,7 +62,7 @@ StackView {
                     StyledTextButton {
                         leadingText.text: modelData.text
                         trailingText.text: modelData.hasChildren ? "\uf178" : ""
-                        onClicked: {
+                        onTapped: {
                             if (modelData.hasChildren)
                                 root.push(trayMenuComponent, {
                                     showBackButton: true,
@@ -87,7 +87,7 @@ StackView {
                                 return "\udb80\udd32" + modelData.text;
                             }
                         }
-                        onClicked: modelData.triggered()
+                        onTapped: modelData.triggered()
                     }
                 }
 
@@ -102,7 +102,7 @@ StackView {
                                 return "\udb81\udc3e" + modelData.text;
                             }
                         }
-                        onClicked: modelData.triggered()
+                        onTapped: modelData.triggered()
                     }
                 }
 

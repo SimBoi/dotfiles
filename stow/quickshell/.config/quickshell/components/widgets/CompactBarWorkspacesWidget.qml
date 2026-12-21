@@ -14,48 +14,31 @@ Item {
     implicitWidth: Screen.width / 9
     implicitHeight: 20
 
-    WrapperMouseArea {
-        property int scrollAccumulatedY: 0
+    Row {
+        anchors.centerIn: parent
 
-        onWheel: event => {
-            if (Math.sign(event.angleDelta.y) !== Math.sign(scrollAccumulatedY))
-                scrollAccumulatedY = 0;
-            scrollAccumulatedY += event.angleDelta.y;
-
-            if (Math.abs(scrollAccumulatedY) >= 120) {
-                const delta = scrollAccumulatedY > 0 ? -1 : 1;
-                Hyprland.dispatch(`hl.dsp.focus({workspace=${Hyprland.focusedWorkspace.id + delta}})`);
-                scrollAccumulatedY = 0;
-                wheel.accepted = true;
-            }
+        WorkspaceIndicator {
+            workspaceId: 1
         }
-
-        Row {
-            anchors.centerIn: parent
-
-            WorkspaceIndicator {
-                workspaceId: 1
-            }
-            Gap {}
-            WorkspaceIndicator {
-                workspaceId: 2
-            }
-            Gap {}
-            WorkspaceIndicator {
-                workspaceId: 3
-            }
-            Gap {}
-            WorkspaceIndicator {
-                workspaceId: 4
-            }
-            Gap {}
-            WorkspaceIndicator {
-                workspaceId: 5
-            }
-            Gap {}
-            WorkspaceIndicator {
-                workspaceId: 6
-            }
+        Gap {}
+        WorkspaceIndicator {
+            workspaceId: 2
+        }
+        Gap {}
+        WorkspaceIndicator {
+            workspaceId: 3
+        }
+        Gap {}
+        WorkspaceIndicator {
+            workspaceId: 4
+        }
+        Gap {}
+        WorkspaceIndicator {
+            workspaceId: 5
+        }
+        Gap {}
+        WorkspaceIndicator {
+            workspaceId: 6
         }
     }
 
@@ -68,14 +51,8 @@ Item {
         width: root.workspaceBarSize
         height: Hyprland.focusedWorkspace.id == workspaceId ? root.height : (root.height / 2)
         color: Hyprland.focusedWorkspace.id == workspaceId ? root.highlightedColor : root.neutralColor
-
-        MouseArea {
-            width: root.workspaceBarSize + root.gapSize
-            height: root.height
-
-            onClicked: Hyprland.dispatch(`hl.dsp.focus({workspace=${workspaceIndicator.workspaceId}})`)
-        }
     }
+
     component Gap: Item {
         width: root.gapSize
         height: 1

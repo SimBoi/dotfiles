@@ -3,9 +3,9 @@ import QtQuick
 
 StyledCard {
     id: root
-    signal clicked()
+    signal tapped()
 
     TapHandler {
-        onTapped: root.clicked()
+        onTapped: root.tapped()
     }
 }
