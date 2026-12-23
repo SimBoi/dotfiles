@@ -7,10 +7,10 @@ import qs.components.basic
 Item {
     id: root
     implicitHeight: 40
-    implicitWidth: styledText.width + 28
-    property var cpuUsage
-    property var ramUsage
-    property var gpuUsage
+    implicitWidth: styledText.width
+    property real cpuUsage
+    property real ramUsage
+    property real gpuUsage: Number.NaN
 
     Process {
         id: cpuProcess
@@ -46,9 +46,7 @@ Item {
         id: gpuProcess
         command: ["nvidia-smi", "--query-gpu=utilization.gpu", "--format=csv,noheader,nounits"]
         stdout: StdioCollector {
-            onStreamFinished: {
-                root.gpuUsage = text.trim();
-            }
+            onStreamFinished: root.gpuUsage = Number(text.trim())
         }
     }
 
@@ -72,12 +70,13 @@ Item {
         font.weight: 600
 
         function formatUsage(value) {
+            if (Number.isNaN(value))
+                return `···`;
             if (value >= 100)
                 return "MAX";
-            else if (value >= 10)
+            if (value >= 10)
                 return `${value}%`;
-            else
-                return `·${value}%`;
+            return `·${value}%`;
         }
     }
 }

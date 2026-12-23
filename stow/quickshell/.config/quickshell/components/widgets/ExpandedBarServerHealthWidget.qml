@@ -6,7 +6,7 @@ import qs.components.basic
 Item {
     id: root
     implicitHeight: 40
-    implicitWidth: styledText.width + 28
+    implicitWidth: styledText.width
     property bool healthy: false
 
     Timer {
@@ -30,7 +30,7 @@ Item {
     StyledText {
         id: styledText
         anchors.centerIn: parent
-        text: root.healthy ? 'online' : 'offline'
+        text: root.healthy ? '\udb81\udc8b up' : '\udb81\udc8f down'
         font.pixelSize: 18
         font.weight: 600
     }

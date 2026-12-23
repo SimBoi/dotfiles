@@ -143,6 +143,7 @@ Scope {
 
                 ExpandedBarServerHealthWidget {}
                 ExpandedBarWorkspacesWidget {}
+                ExpandedBarMediaWidget {}
             }
             Row {
                 anchors.centerIn: parent
