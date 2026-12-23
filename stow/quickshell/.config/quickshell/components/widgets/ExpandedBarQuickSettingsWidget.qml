@@ -91,13 +91,13 @@ StyledCard {
 
             StyledText {
                 anchors.centerIn: parent
-                text:  {
-                    if (Bluetooth.devices.values.length > 0)
-                        "\udb80\udcb1"
-                    else if (Bluetooth.defaultAdapter.enabled)
-                        "\udb80\udcaf"
+                text: {
+                    if (!Bluetooth.defaultAdapter.enabled)
+                        "\udb80\udcb2";
+                    else if (Bluetooth.devices.values.some(device => device.connected))
+                        "\udb80\udcb1";
                     else
-                        "\udb80\udcb2"
+                        "\udb80\udcaf";
                 }
                 font.pixelSize: 18
                 font.weight: 600
