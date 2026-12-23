@@ -140,12 +140,16 @@ Scope {
                 layoutDirection: Qt.LeftToRight
                 spacing: 8
                 padding: spacing
+
+                ExpandedBarServerHealthWidget {}
+                ExpandedBarWorkspacesWidget {}
             }
             Row {
                 anchors.centerIn: parent
                 layoutDirection: Qt.LeftToRight
                 spacing: 8
                 padding: spacing
+
                 ExpandedBarClockWidget {}
             }
             Row {
@@ -153,6 +157,7 @@ Scope {
                 layoutDirection: Qt.RightToLeft
                 spacing: 8
                 padding: spacing
+
                 ExpandedBarSystemMonitorWidget {}
                 ExpandedBarQuickSettingsWidget {}
                 ExpandedBarSystemTrayWidget {}

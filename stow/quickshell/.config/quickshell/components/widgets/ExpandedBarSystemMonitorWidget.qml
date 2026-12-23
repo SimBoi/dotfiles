@@ -4,13 +4,13 @@ import Quickshell
 import Quickshell.Io
 import qs.components.basic
 
-StyledCard {
+Item {
     id: root
     implicitHeight: 40
     implicitWidth: styledText.width + 28
-    property real cpuUsage
-    property real ramUsage
-    property real gpuUsage
+    property var cpuUsage
+    property var ramUsage
+    property var gpuUsage
 
     Process {
         id: cpuProcess
@@ -47,7 +47,7 @@ StyledCard {
         command: ["nvidia-smi", "--query-gpu=utilization.gpu", "--format=csv,noheader,nounits"]
         stdout: StdioCollector {
             onStreamFinished: {
-                root.gpuUsage = Number(text.trim());
+                root.gpuUsage = text.trim();
             }
         }
     }
@@ -67,8 +67,17 @@ StyledCard {
     StyledText {
         id: styledText
         anchors.centerIn: parent
-        text: `\uf4bc ${root.cpuUsage}% \uefc5 ${root.ramUsage}% \udb82\ude07 ${root.gpuUsage}%`
+        text: `\uf4bc ${formatUsage(root.cpuUsage)}  \uefc5 ${formatUsage(root.ramUsage)}  \udb82\ude07 ${formatUsage(root.gpuUsage)}`
         font.pixelSize: 18
         font.weight: 600
+
+        function formatUsage(value) {
+            if (value >= 100)
+                return "MAX";
+            else if (value >= 10)
+                return `${value}%`;
+            else
+                return `·${value}%`;
+        }
     }
 }
