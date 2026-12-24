@@ -6,6 +6,7 @@ StyledCard {
     signal tapped()
 
     TapHandler {
+        gesturePolicy: TapHandler.ReleaseWithinBounds
         onTapped: root.tapped()
     }
 }

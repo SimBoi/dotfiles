@@ -6,4 +6,5 @@ Slider {
     id: root
     from: 0
     to: 1
+    hoverEnabled: false
 }

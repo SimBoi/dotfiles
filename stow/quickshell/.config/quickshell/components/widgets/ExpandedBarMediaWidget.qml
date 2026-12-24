@@ -5,22 +5,45 @@ import Quickshell
 import Quickshell.Services.Mpris
 import qs.components.basic
 
-StyledCard {
+StyledButton {
     id: root
     implicitHeight: 40
     implicitWidth: 250
+    property MprisPlayer prevPlayer: undefined
     property MprisPlayer player: {
         var players = Mpris.players.values;
-        var bestPlayer = undefined;
-        for (var i = players.length - 1; i >= 0; i--) {
-            console.log(players[i].desktopEntry);
-            if (players[i].isPlaying) {
-                if (players[i].desktopEntry == "spotify")
-                    return players[i];
-                bestPlayer = players[i];
+
+        var spotifyPlayer = players.find(p => p.desktopEntry == "spotify");
+        if (spotifyPlayer?.isPlaying)
+            return spotifyPlayer;
+
+        var prevPlayer = players.includes(root.prevPlayer) ? root.prevPlayer : undefined;
+        if (prevPlayer?.isPlaying)
+            return prevPlayer;
+
+        var playingPlayer = players.find(p => p.isPlaying);
+        if (playingPlayer)
+            return playingPlayer;
+
+        if (prevPlayer)
+            return prevPlayer;
+
+        return spotifyPlayer;
+    }
+    onPlayerChanged: prevPlayer = player
+    onTapped: player.togglePlaying()
+
+    WheelHandler {
+        property var accumulated: 0
+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+        onWheel: event => {
+            accumulated += event.angleDelta.y;
+
+            if (accumulated >= 120 || accumulated <= -120) {
+                player.volume += accumulated > 0 ? 0.1 : -0.1;
+                accumulated = 0;
             }
         }
-        return bestPlayer;
     }
 
     RowLayout {
@@ -55,13 +78,21 @@ StyledCard {
             to: player.length
             onPressedChanged: {
                 if (!pressed)
-                    player.position = value
+                    player.position = value;
             }
 
-            Binding {
+            Binding on value {
                 when: !seekBar.pressed
                 delayed: true
-                seekBar.value: player.position
+                value: player.position
+            }
+
+            Timer {
+                running: visible && player?.isPlaying === true
+                interval: 1000
+                repeat: true
+                triggeredOnStart: true
+                onTriggered: player.positionChanged()
             }
         }
 
