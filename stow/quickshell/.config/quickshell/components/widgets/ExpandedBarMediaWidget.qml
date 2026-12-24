@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import Qt5Compat.GraphicalEffects
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Services.Mpris
@@ -32,6 +33,7 @@ StyledButton {
     }
     onPlayerChanged: prevPlayer = player
     onTapped: player.togglePlaying()
+    onLongPressed: DesktopEntries.heuristicLookup(player.desktopEntry).execute()
 
     WheelHandler {
         property var accumulated: 0
@@ -57,7 +59,22 @@ StyledButton {
             Layout.preferredHeight: 30
             Layout.preferredWidth: 30
             radius: 100
-            color: "white"
+            color: "black"
+
+            Image {
+                sourceSize.width: parent.width
+                sourceSize.height: parent.height
+                source: Quickshell.iconPath(DesktopEntries.heuristicLookup(player.desktopEntry).icon)
+                layer.enabled: true
+                layer.effect: OpacityMask {
+                    maskSource: Rectangle {
+                        anchors.centerIn: parent
+                        width: playerIcon.width
+                        height: playerIcon.height
+                        radius: 100
+                    }
+                }
+            }
         }
 
         StyledTextButton {
