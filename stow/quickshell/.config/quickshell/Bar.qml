@@ -137,13 +137,20 @@ Scope {
 
             Row {
                 anchors.left: parent.left
+                anchors.verticalCenter: parent.verticalCenter
                 layoutDirection: Qt.LeftToRight
                 spacing: 8
                 padding: spacing
 
-                ExpandedBarServerHealthWidget {}
-                ExpandedBarWorkspacesWidget {}
-                ExpandedBarMediaWidget {}
+                ExpandedBarServerHealthWidget {
+                    anchors.verticalCenter: parent.verticalCenter
+                }
+                ExpandedBarWorkspacesWidget {
+                    anchors.verticalCenter: parent.verticalCenter
+                }
+                ExpandedBarMediaWidget {
+                    anchors.verticalCenter: parent.verticalCenter
+                }
             }
             Row {
                 anchors.centerIn: parent
@@ -151,17 +158,29 @@ Scope {
                 spacing: 8
                 padding: spacing
 
-                ExpandedBarClockWidget {}
+                ExpandedBarNotifsWidget {
+                    anchors.verticalCenter: parent.verticalCenter
+                }
+                ExpandedBarClockWidget {
+                    anchors.verticalCenter: parent.verticalCenter
+                }
             }
             Row {
                 anchors.right: parent.right
+                anchors.verticalCenter: parent.verticalCenter
                 layoutDirection: Qt.RightToLeft
                 spacing: 8
                 padding: spacing
 
-                ExpandedBarSystemMonitorWidget {}
-                ExpandedBarQuickSettingsWidget {}
-                ExpandedBarSystemTrayWidget {}
+                ExpandedBarSystemMonitorWidget {
+                    anchors.verticalCenter: parent.verticalCenter
+                }
+                ExpandedBarQuickSettingsWidget {
+                    anchors.verticalCenter: parent.verticalCenter
+                }
+                ExpandedBarSystemTrayWidget {
+                    anchors.verticalCenter: parent.verticalCenter
+                }
             }
         }
     }

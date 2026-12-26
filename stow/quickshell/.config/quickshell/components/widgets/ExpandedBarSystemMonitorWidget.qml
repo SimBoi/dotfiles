@@ -4,13 +4,14 @@ import Quickshell
 import Quickshell.Io
 import qs.components.basic
 
-Item {
+StyledText {
     id: root
-    implicitHeight: 40
-    implicitWidth: styledText.width
     property real cpuUsage
     property real ramUsage
     property real gpuUsage: Number.NaN
+    text: `\uf4bc ${formatUsage(root.cpuUsage)}  \uefc5 ${formatUsage(root.ramUsage)}  \udb82\ude07 ${formatUsage(root.gpuUsage)}`
+    font.pixelSize: 18
+    font.weight: 600
 
     Process {
         id: cpuProcess
@@ -62,21 +63,13 @@ Item {
         }
     }
 
-    StyledText {
-        id: styledText
-        anchors.centerIn: parent
-        text: `\uf4bc ${formatUsage(root.cpuUsage)}  \uefc5 ${formatUsage(root.ramUsage)}  \udb82\ude07 ${formatUsage(root.gpuUsage)}`
-        font.pixelSize: 18
-        font.weight: 600
-
-        function formatUsage(value) {
-            if (Number.isNaN(value))
-                return `···`;
-            if (value >= 100)
-                return "MAX";
-            if (value >= 10)
-                return `${value}%`;
-            return `·${value}%`;
-        }
+    function formatUsage(value) {
+        if (Number.isNaN(value))
+            return `···`;
+        if (value >= 100)
+            return "MAX";
+        if (value >= 10)
+            return `${value}%`;
+        return `·${value}%`;
     }
 }

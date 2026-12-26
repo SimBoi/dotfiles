@@ -17,6 +17,37 @@ StyledCard {
         spacing: 4
 
         Item {
+            id: powerButton
+            height: 22
+            width: 22
+
+            StyledText {
+                anchors.centerIn: parent
+                text: {
+                    if (PowerProfiles.profile == PowerProfile.PowerSaver)
+                        "\udb80\udf2a";
+                    else if (PowerProfiles.profile == PowerProfile.Balanced)
+                        "\udb81\uddd1";
+                    else if (PowerProfiles.profile == PowerProfile.Performance)
+                        "\udb81\udcc5";
+                    else
+                        "\udb80\udc83";
+                }
+                font.pixelSize: 18
+                font.weight: 600
+            }
+
+            HoverHandler {
+                onHoveredChanged: {
+                    if (hovered)
+                        barState.hoverButton(powerButton, "components/widgets/PopoutPowerWidget.qml");
+                    else
+                        barState.unhoverButton(powerButton);
+                }
+            }
+        }
+
+        Item {
             id: audioButton
             height: 22
             width: 22
@@ -49,37 +80,6 @@ StyledCard {
                         barState.hoverButton(audioButton, "components/widgets/PopoutAudioWidget.qml");
                     else
                         barState.unhoverButton(audioButton);
-                }
-            }
-        }
-
-        Item {
-            id: powerButton
-            height: 22
-            width: 22
-
-            StyledText {
-                anchors.centerIn: parent
-                text: {
-                    if (PowerProfiles.profile == PowerProfile.PowerSaver)
-                        "\udb80\udf2a";
-                    else if (PowerProfiles.profile == PowerProfile.Balanced)
-                        "\udb81\uddd1";
-                    else if (PowerProfiles.profile == PowerProfile.Performance)
-                        "\udb81\udcc5";
-                    else
-                        "\udb80\udc83";
-                }
-                font.pixelSize: 18
-                font.weight: 600
-            }
-
-            HoverHandler {
-                onHoveredChanged: {
-                    if (hovered)
-                        barState.hoverButton(powerButton, "components/widgets/PopoutPowerWidget.qml");
-                    else
-                        barState.unhoverButton(powerButton);
                 }
             }
         }

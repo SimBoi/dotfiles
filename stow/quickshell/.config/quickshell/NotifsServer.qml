@@ -1,0 +1,26 @@
+pragma Singleton
+pragma ComponentBehavior: Bound
+import Quickshell
+import Quickshell.Services.Notifications
+
+Singleton {
+    trackedCount: notifsServer.trackedNotifications.values.length
+
+    NotificationServer {
+        id: notifsServer
+        keepOnReload: true
+        inlineReplySupported: false
+        bodyImagesSupported: false
+        bodyHyperlinksSupported: false
+        actionIconsSupported: false
+        actionsSupported: false
+        bodyMarkupSupported: false
+        bodySupported: true
+        persistenceSupported: true
+        imageSupported: false
+
+        onNotification: notification => {
+            notification.tracked = true;
+        }
+    }
+}

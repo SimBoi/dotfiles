@@ -3,11 +3,12 @@ import QtQuick
 import Quickshell
 import qs.components.basic
 
-Item {
+StyledText {
     id: root
-    implicitHeight: 40
-    implicitWidth: styledText.width
     property bool healthy: false
+    text: root.healthy ? '\udb81\udc8b up' : '\udb81\udc8f down'
+    font.pixelSize: 18
+    font.weight: 600
 
     Timer {
         interval: 10000
@@ -25,13 +26,5 @@ Item {
 
             xhr.send();
         }
-    }
-
-    StyledText {
-        id: styledText
-        anchors.centerIn: parent
-        text: root.healthy ? '\udb81\udc8b up' : '\udb81\udc8f down'
-        font.pixelSize: 18
-        font.weight: 600
     }
 }
