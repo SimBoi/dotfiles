@@ -4,7 +4,7 @@ import Quickshell
 import Quickshell.Services.Notifications
 
 Singleton {
-    trackedCount: notifsServer.trackedNotifications.values.length
+    property var trackedCount: notifsServer.trackedNotifications.values.length
 
     NotificationServer {
         id: notifsServer
