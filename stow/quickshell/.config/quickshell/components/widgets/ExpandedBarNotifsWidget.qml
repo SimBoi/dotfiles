@@ -11,6 +11,5 @@ StyledTextButton {
     leadingText.text: "\udb80\udc9a " + NotifsServer.trackedCount
     leadingText.font.pixelSize: 18
     leadingText.font.weight: 600
-    onTapped: barState.pop()
-
+    onTapped: barState.pop("components/widgets/PopoutNotifsWidget.qml")
 }

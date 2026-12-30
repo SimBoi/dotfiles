@@ -8,59 +8,19 @@ Column {
     width: 150
     spacing: 8
 
-    Rectangle {
-        id: powerProfileSwitch
-        property int selected: PowerProfiles.profile
+    StyledSelection {
+        id: powerModeSelection
         height: 30
         width: parent.width
-        radius: 100
-        color: "grey"
-
-        Rectangle {
-            height: parent.height
-            width: parent.width / 3
-            radius: 100
-            x: parent.selected * parent.width / 3
-            color: "white"
-        }
-
-        StyledTextButton {
-            anchors.left: parent.left
-            anchors.verticalCenter: parent.verticalCenter
-            leadingText.text: "\udb80\udf2a"
-            centered: true
-            height: parent.height
-            width: parent.width / 3
-            color: "transparent"
-            leadingText.font.pixelSize: 18
-            leadingText.font.weight: 600
-            onTapped: PowerProfiles.profile = PowerProfile.PowerSaver
-        }
-
-        StyledTextButton {
-            anchors.horizontalCenter: parent.horizontalCenter
-            anchors.verticalCenter: parent.verticalCenter
-            leadingText.text: "\udb81\uddd1"
-            centered: true
-            height: parent.height
-            width: parent.width / 3
-            color: "transparent"
-            leadingText.font.pixelSize: 18
-            leadingText.font.weight: 600
-            onTapped: PowerProfiles.profile = PowerProfile.Balanced
-        }
-
-        StyledTextButton {
-            anchors.right: parent.right
-            anchors.verticalCenter: parent.verticalCenter
-            leadingText.text: "\udb81\udcc5"
-            centered: true
-            height: parent.height
-            width: parent.width / 3
-            color: "transparent"
-            leadingText.font.pixelSize: 18
-            leadingText.font.weight: 600
-            onTapped: PowerProfiles.profile = PowerProfile.Performance
+        selected: PowerProfiles.profile
+        choices: ["\udb80\udf2a", "\udb81\uddd1", "\udb81\udcc5"]
+        onSelectedChanged: {
+            if (selected == 0)
+                PowerProfiles.profile = PowerProfile.PowerSaver
+            if (selected == 1)
+                PowerProfiles.profile = PowerProfile.Balanced
+            if (selected == 2)
+                PowerProfiles.profile = PowerProfile.Performance
         }
     }
 
